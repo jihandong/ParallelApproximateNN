@@ -24,11 +24,33 @@ IVFImpl make_customized_impl(const std::vector<float>& database,
 
 namespace customized {
 
-// XXX: Benchmark SIMD or a library implementation for squared L2.
+inline constexpr std::size_t squared_l2_width =
+#if defined(__AVX512F__)
+    8;
+#elif defined(__AVX__)
+    4;
+#elif defined(__SSE2__) || defined(_M_X64)
+    2;
+#else
+    1;
+#endif
+
 static inline double squared_l2(const float* lhs, const float* rhs,
     std::size_t dimension) {
+    // Keep two independent groups of sums to reduce the add dependency chain.
+    constexpr auto lanes = 2 * squared_l2_width;
+    double sums[lanes] = {0.0};
+    std::size_t i = 0;
+    for (; dimension - i >= lanes; i += lanes) {
+        for (std::size_t lane = 0; lane < lanes; ++lane) {
+            const double diff = static_cast<double>(lhs[i + lane]) - rhs[i + lane];
+            sums[lane] += diff * diff;
+        }
+    }
     double distance = 0.0;
-    for (std::size_t i = 0; i < dimension; ++i) {
+    for (const auto sum : sums)
+        distance += sum;
+    for (; i < dimension; ++i) { // residuals
         const double diff = static_cast<double>(lhs[i]) - rhs[i];
         distance += diff * diff;
     }

@@ -24,6 +24,10 @@ IVFImpl make_customized_impl(const std::vector<float>& database,
     if (status != 0) {
         throw std::runtime_error("Could not set PARLAY_NUM_THREADS");
     }
+#if DEBUG_MODE
+    std::clog << "Squared L2 target width: "
+        << customized::squared_l2_width << " double lanes\n";
+#endif
     const auto trained_centroids = std::make_shared<std::vector<float>>();
     const auto ivf = std::make_shared<std::vector<customized::InvertedList>>();
     return {
