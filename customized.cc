@@ -25,7 +25,7 @@ IVFImpl make_customized_impl(const std::vector<float>& database,
         throw std::runtime_error("Could not set PARLAY_NUM_THREADS");
     }
     const auto trained_centroids = std::make_shared<std::vector<float>>();
-    const auto ivf = std::make_shared<std::vector<std::vector<std::size_t>>>();
+    const auto ivf = std::make_shared<std::vector<customized::InvertedList>>();
     return {
         .train = [&database, dimension, nlist, trained_centroids] {
             const auto sample = customized::sample_rows(database, dimension, nlist);
@@ -43,9 +43,9 @@ IVFImpl make_customized_impl(const std::vector<float>& database,
             *ivf = customized::build_ivf(database,
                 *trained_centroids, dimension, nlist);
         },
-        .search = [&database, &queries, &neighbors, dimension, nlist, nprobe, k,
+        .search = [&queries, &neighbors, dimension, nlist, nprobe, k,
                        trained_centroids, ivf] {
-            customized::search_ivf(database, queries, *trained_centroids, *ivf,
+            customized::search_ivf(queries, *trained_centroids, *ivf,
                 dimension, nlist, nprobe, k, neighbors);
         }
     };

@@ -15,7 +15,7 @@
 
 namespace customized {
 
-std::vector<std::vector<std::size_t>> build_ivf(
+std::vector<InvertedList> build_ivf(
     const std::vector<float>& database, const std::vector<float>& centroids,
     std::size_t dimension, std::size_t nlist) {
 #if DEBUG_MODE
@@ -45,9 +45,18 @@ std::vector<std::vector<std::size_t>> build_ivf(
 #endif
 
     // XXX: bucket filling can be parallel, benefits uncertain
-    std::vector<std::vector<std::size_t>> inverted_lists(nlist);
+    std::vector<InvertedList> inverted_lists(nlist);
     for (std::size_t i = 0; i < nb_samples; ++i)
-        inverted_lists[buckets[i]].push_back(i);
+        inverted_lists[buckets[i]].ids.push_back(i);
+
+    // Pack each list's vectors in the same order as its IDs.
+    for (auto& list : inverted_lists) {
+        list.vectors.reserve(list.ids.size() * dimension);
+        for (const auto id : list.ids) {
+            const auto* row = database.data() + id * dimension;
+            list.vectors.insert(list.vectors.end(), row, row + dimension);
+        }
+    }
 
 #if DEBUG_MODE
     const auto group_end = Clock::now();
@@ -59,11 +68,10 @@ std::vector<std::vector<std::size_t>> build_ivf(
     return inverted_lists;
 }
 
-void search_ivf(const std::vector<float>& database,
-    const std::vector<float>& queries, const std::vector<float>& centroids,
-    const std::vector<std::vector<std::size_t>>& ivf, std::size_t dimension,
-    std::size_t nlist, std::size_t nprobe, std::size_t k,
-    std::vector<std::int64_t>& neighbors) {
+void search_ivf(const std::vector<float>& queries,
+    const std::vector<float>& centroids, const std::vector<InvertedList>& ivf,
+    std::size_t dimension, std::size_t nlist, std::size_t nprobe,
+    std::size_t k, std::vector<std::int64_t>& neighbors) {
     using Candidate = std::pair<double, std::size_t>;
     const auto nb_queries = queries.size() / dimension;
 #if DEBUG_MODE
@@ -92,9 +100,11 @@ void search_ivf(const std::vector<float>& database,
         // XXX: max-heap impl, not the best algorithm for top-k
         std::priority_queue<Candidate> best;
         for (std::size_t j = 0; j < nprobe; ++j) {
-            for (const auto id : ivf[probes[j].second]) {
-                const auto* row = database.data() + id * dimension;
+            const auto& list = ivf[probes[j].second];
+            const auto* row = list.vectors.data();
+            for (const auto id : list.ids) {
                 const Candidate candidate{squared_l2(query, row, dimension), id};
+                row += dimension;
                 if (best.size() < k) {
                     best.push(candidate);
                 } else if (candidate < best.top()) {
