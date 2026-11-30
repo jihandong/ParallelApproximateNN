@@ -10,7 +10,6 @@
 #if PROFILING_MODE
 #include <chrono>
 #include <cstdio>
-#include <numeric>
 #endif
 
 namespace customized {
@@ -28,7 +27,7 @@ std::vector<InvertedList> build_ivf(
     parlay::parallel_for(0, nb_samples, [&](std::size_t i) {
         const auto* row = database.data() + i * dimension;
         std::size_t nearest = 0;
-        float best_dist = std::numeric_limits<float>::infinity();
+        float best_dist = F32INF;
         for (std::size_t j = 0; j < nlist; ++j) {
             const auto* centroid = centroids.data() + j * dimension;
             const auto distance = squared_l2(row, centroid, dimension);

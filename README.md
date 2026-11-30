@@ -18,9 +18,6 @@ Final Project of Parallel Programming Algorithm, NYU Graduate Course
 5. result visualization
 6. (optional) optimization
 
-## TODO
-- Optimize the case of few threads
-- Tradeoff:
-    - Add id: 
-    - Add vector: better for multi-query
+## Failed Optimization
+- Early Termination during top-k L2 distance: frequent branches might break the inst pipeline
 

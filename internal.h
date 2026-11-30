@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <limits>
 #include <vector>
 
 struct IVFImpl {
@@ -24,6 +25,8 @@ IVFImpl make_customized_impl(const std::vector<float>& database,
 
 namespace customized {
 
+constexpr float F32INF = std::numeric_limits<float>::infinity();
+
 inline constexpr std::size_t squared_l2_width =
 #if defined(__AVX512F__)
     16;
@@ -37,7 +40,6 @@ inline constexpr std::size_t squared_l2_width =
 
 static inline float squared_l2(const float* lhs, const float* rhs,
     std::size_t dimension) {
-    // Keep two independent groups of sums to reduce the add dependency chain.
     constexpr auto lanes = 2 * squared_l2_width;
     float sums[lanes] = {0.0f};
     std::size_t i = 0;

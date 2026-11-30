@@ -3,7 +3,6 @@
 #include <parlay/parallel.h>
 
 #include <algorithm>
-#include <limits>
 #include <numeric>
 #include <random>
 #include <utility>
@@ -48,8 +47,7 @@ std::vector<float> init_centroids(const std::vector<float>& sample,
     const auto nb_samples = sample.size() / dimension;
     const auto nb_blocks = (nb_samples + block_size - 1) / block_size;
     std::vector<float> centroids(nlist * dimension);
-    std::vector<float> weights(
-        nb_samples, std::numeric_limits<float>::infinity()); // distances
+    std::vector<float> weights(nb_samples, F32INF); // distances
     std::vector<double> block_sums(nb_blocks);
     std::vector<bool> selected(nb_samples);
 
@@ -185,7 +183,7 @@ void lloyd(const std::vector<float>& sample, std::size_t dimension,
                 for (std::size_t i = begin; i < end; ++i) {
                     const auto* point = sample.data() + i * dimension;
                     std::size_t nearest = 0;
-                    float best_dist = std::numeric_limits<float>::infinity();
+                    float best_dist = F32INF;
                     for (std::size_t j = 0; j < nlist; ++j) {
                         const auto* centroid = centroids.data() + j * dimension;
                         const auto distance = squared_l2(point, centroid, dimension);
