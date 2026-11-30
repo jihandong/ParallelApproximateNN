@@ -66,8 +66,8 @@ std::vector<float> init_centroids(const std::vector<float>& sample,
     for (std::size_t t = 0; t < nlist; ++t) {
         auto* centroid = centroids.data() + t * dimension;
         std::copy_n(sample.data() + row * dimension, dimension, centroid);
-        selected[row] = true;
         if (t + 1 == nlist) break;
+        selected[row] = true;
 
         // Refresh the weights and total them within each block.
 #if DEBUG_MODE

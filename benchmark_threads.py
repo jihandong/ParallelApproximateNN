@@ -2,13 +2,15 @@ import argparse
 import re
 import subprocess
 from pathlib import Path
+from statistics import mean, pstdev
 
 from matplotlib.figure import Figure
 
 
 STAGES = ("Train", "Add", "Search")
-TIMINGS = re.compile(
-    r"^Train: (\S+) seconds\nAdd: (\S+) seconds\n\d+ queries in (\S+) seconds$",
+RESULTS = re.compile(
+    r"^Train: (\S+) seconds\nAdd: (\S+) seconds\n"
+    r"\d+ queries in (\S+) seconds\nRecall@10: (\d+(?:\.\d+)?)%$",
     re.MULTILINE,
 )
 DEBUG_TIMINGS = re.compile(
@@ -41,6 +43,7 @@ def main():
     dataset = args.dataset.resolve()
     thread_counts = range(1, args.max_threads + 1)
     times = {"faiss": [], "customized": []}
+    recalls = {impl: [] for impl in times}
     for threads in thread_counts:
         for impl in times:
             label = f"{impl}, {threads} thread(s)"
@@ -50,15 +53,21 @@ def main():
                 capture_output=True,
                 text=True,
             )
-            match = TIMINGS.search(run.stdout)
+            match = RESULTS.search(run.stdout)
             if run.returncode or match is None:
                 raise SystemExit(f"Benchmark failed for {label}\n{run.stderr}{run.stdout}")
-            stage_times = tuple(map(float, match.groups()))
+            train, add, search, recall = map(float, match.groups())
+            stage_times = (train, add, search)
             times[impl].append(stage_times)
-            if impl == "customized":
+            recalls[impl].append(recall)
+            if impl == "customized" and threads in (1, args.max_threads):
                 parts = profiling_times(run.stderr + "\n" + run.stdout)
                 parts["Search"] = stage_times[2] * 1000
                 parts["Others"] = max(0.0, sum(stage_times) * 1000 - sum(parts.values()))
+
+    for impl, values in recalls.items():
+        print(f"{impl} Recall@10 (%): mean={mean(values):.2f}, std={pstdev(values):.2f}, "
+              f"min={min(values):.2f}, max={max(values):.2f}", flush=True)
 
     comparison = Figure(figsize=(12, 4), constrained_layout=True)
     for index, (ax, stage) in enumerate(zip(comparison.subplots(1, 3), STAGES)):
