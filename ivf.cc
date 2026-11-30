@@ -28,7 +28,7 @@ std::vector<InvertedList> build_ivf(
     parlay::parallel_for(0, nb_samples, [&](std::size_t i) {
         const auto* row = database.data() + i * dimension;
         std::size_t nearest = 0;
-        double best_dist = std::numeric_limits<double>::infinity();
+        float best_dist = std::numeric_limits<float>::infinity();
         for (std::size_t j = 0; j < nlist; ++j) {
             const auto* centroid = centroids.data() + j * dimension;
             const auto distance = squared_l2(row, centroid, dimension);
@@ -72,7 +72,7 @@ void search_ivf(const std::vector<float>& queries,
     const std::vector<float>& centroids, const std::vector<InvertedList>& ivf,
     std::size_t dimension, std::size_t nlist, std::size_t nprobe,
     std::size_t k, std::vector<std::int64_t>& neighbors) {
-    using Candidate = std::pair<double, std::size_t>;
+    using Candidate = std::pair<float, std::size_t>;
     const auto nb_queries = queries.size() / dimension;
 #if PROFILING_MODE
     using Clock = std::chrono::steady_clock;

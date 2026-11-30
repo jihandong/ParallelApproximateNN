@@ -26,7 +26,7 @@ IVFImpl make_customized_impl(const std::vector<float>& database,
     }
 #if PROFILING_MODE
     std::clog << "Squared L2 target width: "
-        << customized::squared_l2_width << " double lanes\n";
+        << customized::squared_l2_width << " float lanes\n";
 #endif
     const auto trained_centroids = std::make_shared<std::vector<float>>();
     const auto ivf = std::make_shared<std::vector<customized::InvertedList>>();

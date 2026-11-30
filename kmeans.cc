@@ -48,8 +48,8 @@ std::vector<float> init_centroids(const std::vector<float>& sample,
     const auto nb_samples = sample.size() / dimension;
     const auto nb_blocks = (nb_samples + block_size - 1) / block_size;
     std::vector<float> centroids(nlist * dimension);
-    std::vector<double> weights(
-        nb_samples, std::numeric_limits<double>::infinity()); // distances
+    std::vector<float> weights(
+        nb_samples, std::numeric_limits<float>::infinity()); // distances
     std::vector<double> block_sums(nb_blocks);
     std::vector<bool> selected(nb_samples);
 
@@ -125,7 +125,7 @@ std::vector<float> init_centroids(const std::vector<float>& sample,
         const auto end = std::min(begin + block_size, nb_samples);
         double sum = 0.0;
         for (std::size_t i = begin; i < end; ++i) {
-            if (weights[i] == 0.0) continue;
+            if (weights[i] == 0.0f) continue;
             row = i;  // Fall back to the last positive row if the draw rounds up.
             sum += weights[i];
             if (local_draw < sum) break;
@@ -185,7 +185,7 @@ void lloyd(const std::vector<float>& sample, std::size_t dimension,
                 for (std::size_t i = begin; i < end; ++i) {
                     const auto* point = sample.data() + i * dimension;
                     std::size_t nearest = 0;
-                    double best_dist = std::numeric_limits<double>::infinity();
+                    float best_dist = std::numeric_limits<float>::infinity();
                     for (std::size_t j = 0; j < nlist; ++j) {
                         const auto* centroid = centroids.data() + j * dimension;
                         const auto distance = squared_l2(point, centroid, dimension);
