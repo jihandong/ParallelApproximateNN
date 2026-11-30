@@ -8,7 +8,7 @@
 #include <random>
 #include <utility>
 
-#if DEBUG_MODE
+#if PROFILING_MODE
 #include <chrono>
 #include <cstdio>
 #endif
@@ -53,7 +53,7 @@ std::vector<float> init_centroids(const std::vector<float>& sample,
     std::vector<double> block_sums(nb_blocks);
     std::vector<bool> selected(nb_samples);
 
-#if DEBUG_MODE
+#if PROFILING_MODE
     using Clock = std::chrono::steady_clock;
     Clock::duration weights_time{};
     Clock::duration prefix_time{};
@@ -70,7 +70,7 @@ std::vector<float> init_centroids(const std::vector<float>& sample,
         selected[row] = true;
 
         // Refresh the weights and total them within each block.
-#if DEBUG_MODE
+#if PROFILING_MODE
         const auto weights_start = Clock::now();
 #endif
         parlay::blocked_for(0, nb_samples, block_size,
@@ -85,14 +85,14 @@ std::vector<float> init_centroids(const std::vector<float>& sample,
                 block_sums[block] = sum;
             });
 
-#if DEBUG_MODE
+#if PROFILING_MODE
         weights_time += Clock::now() - weights_start;
         const auto prefix_start = Clock::now();
 #endif
         // XXX: Evaluate a parallel scan for larger block counts.
         std::partial_sum(
             block_sums.begin(), block_sums.end(), block_sums.begin());
-#if DEBUG_MODE
+#if PROFILING_MODE
         prefix_time += Clock::now() - prefix_start;
         const auto pick_start = Clock::now();
 #endif
@@ -110,7 +110,7 @@ std::vector<float> init_centroids(const std::vector<float>& sample,
                 }
                 --rank;
             }
-#if DEBUG_MODE
+#if PROFILING_MODE
             pick_time += Clock::now() - pick_start;
 #endif
             continue;
@@ -130,12 +130,12 @@ std::vector<float> init_centroids(const std::vector<float>& sample,
             sum += weights[i];
             if (local_draw < sum) break;
         }
-#if DEBUG_MODE
+#if PROFILING_MODE
         pick_time += Clock::now() - pick_start;
 #endif
     }
 
-#if DEBUG_MODE
+#if PROFILING_MODE
     using Milliseconds = std::chrono::duration<double, std::milli>;
     std::fprintf(stderr,
         "K-means++ profiling (ms): weights=%.6f, prefix_sum=%.6f, pick=%.6f\n",
@@ -164,13 +164,13 @@ void lloyd(const std::vector<float>& sample, std::size_t dimension,
     double prev_loss = 0.0;
     int small_improvs = 0; // counters
 
-#if DEBUG_MODE
+#if PROFILING_MODE
     using Clock = std::chrono::steady_clock;
     Clock::duration assign_time{}, update_time{};
 #endif
 
     for (std::size_t iteration = 0; iteration < max_iterations; ++iteration) {
-#if DEBUG_MODE
+#if PROFILING_MODE
         const auto assign_start = Clock::now();
 #endif
         // Assign rows against the same centroids and accumulate per-block stats.
@@ -204,7 +204,7 @@ void lloyd(const std::vector<float>& sample, std::size_t dimension,
                 block_losses[block] = loss;
             });
 
-#if DEBUG_MODE
+#if PROFILING_MODE
         assign_time += Clock::now() - assign_start;
         const auto update_start = Clock::now();
 #endif
@@ -226,7 +226,7 @@ void lloyd(const std::vector<float>& sample, std::size_t dimension,
             for (std::size_t k = 0; k < dimension; ++k)
                 centroid[k] = static_cast<float>(sum[k] / count);
         });
-#if DEBUG_MODE
+#if PROFILING_MODE
         update_time += Clock::now() - update_start;
 #endif
 
@@ -241,7 +241,7 @@ void lloyd(const std::vector<float>& sample, std::size_t dimension,
         prev_loss = loss;
     }
 
-#if DEBUG_MODE
+#if PROFILING_MODE
     using Milliseconds = std::chrono::duration<double, std::milli>;
     std::fprintf(stderr, "Lloyd profiling (ms): assign=%.6f, update=%.6f\n",
         Milliseconds(assign_time).count(), Milliseconds(update_time).count());

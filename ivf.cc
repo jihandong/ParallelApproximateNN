@@ -7,7 +7,7 @@
 #include <queue>
 #include <utility>
 
-#if DEBUG_MODE
+#if PROFILING_MODE
 #include <chrono>
 #include <cstdio>
 #include <numeric>
@@ -18,7 +18,7 @@ namespace customized {
 std::vector<InvertedList> build_ivf(
     const std::vector<float>& database, const std::vector<float>& centroids,
     std::size_t dimension, std::size_t nlist) {
-#if DEBUG_MODE
+#if PROFILING_MODE
     using Clock = std::chrono::steady_clock;
     const auto assign_start = Clock::now();
 #endif
@@ -40,7 +40,7 @@ std::vector<InvertedList> build_ivf(
         buckets[i] = nearest;
     });
 
-#if DEBUG_MODE
+#if PROFILING_MODE
     const auto group_start = Clock::now();
 #endif
 
@@ -58,7 +58,7 @@ std::vector<InvertedList> build_ivf(
         }
     }
 
-#if DEBUG_MODE
+#if PROFILING_MODE
     const auto group_end = Clock::now();
     using Millis = std::chrono::duration<double, std::milli>;
     std::printf("IVF Add profiling (ms): assign=%.6f, group=%.6f\n",
@@ -74,14 +74,14 @@ void search_ivf(const std::vector<float>& queries,
     std::size_t k, std::vector<std::int64_t>& neighbors) {
     using Candidate = std::pair<double, std::size_t>;
     const auto nb_queries = queries.size() / dimension;
-#if DEBUG_MODE
+#if PROFILING_MODE
     using Clock = std::chrono::steady_clock;
     std::vector<Clock::duration> probe_times(nb_queries), scan_times(nb_queries);
     // XXX: Shall we use atomic add instead of final sum?
 #endif
 
     parlay::parallel_for(0, nb_queries, [&](std::size_t i) {
-#if DEBUG_MODE
+#if PROFILING_MODE
         const auto probe_start = Clock::now();
 #endif
         const auto* query = queries.data() + i * dimension;
@@ -93,7 +93,7 @@ void search_ivf(const std::vector<float>& queries,
         // XXX: might be optimizable
         std::partial_sort(probes.begin(), probes.begin() + nprobe, probes.end());
 
-#if DEBUG_MODE
+#if PROFILING_MODE
         const auto scan_start = Clock::now();
         probe_times[i] = scan_start - probe_start;
 #endif
@@ -121,12 +121,12 @@ void search_ivf(const std::vector<float>& queries,
             result[best.size() - 1] = static_cast<std::int64_t>(best.top().second);
             best.pop();
         }
-#if DEBUG_MODE
+#if PROFILING_MODE
         scan_times[i] = Clock::now() - scan_start;
 #endif
     });
 
-#if DEBUG_MODE
+#if PROFILING_MODE
     using Millis = std::chrono::duration<double, std::milli>;
     const auto probe_time = std::accumulate(
         probe_times.begin(), probe_times.end(), Clock::duration{});

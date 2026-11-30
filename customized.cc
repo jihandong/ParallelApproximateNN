@@ -6,7 +6,7 @@
 #include <string>
 #include <utility>
 
-#if DEBUG_MODE
+#if PROFILING_MODE
 #include <iostream>
 #endif
 
@@ -24,7 +24,7 @@ IVFImpl make_customized_impl(const std::vector<float>& database,
     if (status != 0) {
         throw std::runtime_error("Could not set PARLAY_NUM_THREADS");
     }
-#if DEBUG_MODE
+#if PROFILING_MODE
     std::clog << "Squared L2 target width: "
         << customized::squared_l2_width << " double lanes\n";
 #endif
@@ -35,7 +35,7 @@ IVFImpl make_customized_impl(const std::vector<float>& database,
             const auto sample = customized::sample_rows(database, dimension, nlist);
             auto centroids = customized::init_centroids(sample, dimension, nlist);
             customized::lloyd(sample, dimension, nlist, centroids);
-#if DEBUG_MODE
+#if PROFILING_MODE
             std::clog << "Sampled " << sample.size() / dimension
                 << " rows for K-means training.\n"
                 << "Initialized " << nlist

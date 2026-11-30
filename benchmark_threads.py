@@ -13,15 +13,15 @@ RESULTS = re.compile(
     r"\d+ queries in (\S+) seconds\nRecall@10: (\d+(?:\.\d+)?)%$",
     re.MULTILINE,
 )
-DEBUG_TIMINGS = re.compile(
+PROFILE_TIMINGS = re.compile(
     r"^(K-means\+\+|Lloyd|IVF Add) profiling \(ms\): (.+)$", re.MULTILINE
 )
 
 
 def profiling_times(output):
-    profiles = dict(DEBUG_TIMINGS.findall(output))
+    profiles = dict(PROFILE_TIMINGS.findall(output))
     if len(profiles) != 3:
-        raise SystemExit("Rebuild ann in Debug to include Train and Add profiling.")
+        raise SystemExit("Configure with -DPROFILING_MODE=ON and rebuild ann.")
     parts = {}
     for stage, fields in profiles.items():
         for field in fields.split(", "):

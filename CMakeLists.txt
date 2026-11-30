@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
 project(ParallelApproximateNN LANGUAGES CXX)
 
+option(PROFILING_MODE "Enable detailed profiling output" OFF)
+
 find_package(OpenMP REQUIRED COMPONENTS CXX)
 
 # The baseline calls OpenBLAS directly to set its thread count.
@@ -41,7 +43,7 @@ endif()
 
 add_executable(ann main.cc faiss.cc customized.cc kmeans.cc ivf.cc)
 target_compile_features(ann PRIVATE cxx_std_20)
-target_compile_definitions(ann PRIVATE DEBUG_MODE=$<CONFIG:Debug>)
+target_compile_definitions(ann PRIVATE PROFILING_MODE=$<BOOL:${PROFILING_MODE}>)
 target_include_directories(ann PRIVATE "${OPENBLAS_INCLUDE_DIR}")
 target_link_libraries(ann PRIVATE faiss OpenMP::OpenMP_CXX BLAS::BLAS
     Parlay::parlay)
