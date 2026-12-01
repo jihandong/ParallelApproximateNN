@@ -16,7 +16,7 @@ def plot_threads(data, directory):
         ax.xaxis.get_major_locator().set_params(integer=True)
         ax.grid(alpha=0.25)
         ax.legend()
-    comparison.suptitle(dataset)
+    comparison.suptitle(f"{dataset} (nprobe={data['nprobe']})")
     comparison.savefig(directory / f"{dataset}-threads.png", dpi=150)
 
     customized = runs["customized"]
@@ -45,17 +45,15 @@ def plot_threads(data, directory):
 
 
 def plot_nprobe(data, directory):
-    figure = Figure(figsize=(9, 4), constrained_layout=True)
-    for ax, field, label in zip(figure.subplots(1, 2, sharex=True),
-                                ("recall_at_10", "search_seconds"),
-                                ("Recall@10 (%)", "Search time (s)")):
-        for impl, results in data["runs"].items():
-            # An invalid setting leaves a gap in the curve.
-            ax.plot([run["nprobe"] for run in results],
-                    [run.get(field, float("nan")) for run in results], marker="o", label=impl)
-        ax.set(xlabel="nprobe", ylabel=label, xticks=data["nprobes"])
-        ax.grid(alpha=0.25)
-        ax.legend()
+    figure = Figure(figsize=(7, 4), constrained_layout=True)
+    ax = figure.subplots()
+    for impl, results in data["runs"].items():
+        # An invalid setting leaves a gap in the curve.
+        ax.plot([run["nprobe"] for run in results],
+                [run.get("recall_at_10", float("nan")) for run in results], marker="o", label=impl)
+    ax.set(xlabel="nprobe", ylabel="Recall@10 (%)", xticks=data["nprobes"])
+    ax.grid(alpha=0.25)
+    ax.legend()
     figure.suptitle(f"{data['dataset']} ({data['query_count']} tuning queries, {data['threads']} threads)")
     figure.savefig(directory / f"{data['dataset']}-nprobe.png", dpi=150)
 
@@ -63,12 +61,13 @@ def plot_nprobe(data, directory):
 def main():
     parser = argparse.ArgumentParser(description="Plot saved ANN benchmark results.")
     parser.add_argument("--threads-json", type=Path, required=True)
-    parser.add_argument("--nprobe-json", type=Path, required=True)
+    parser.add_argument("--nprobe-json", type=Path)
     args = parser.parse_args()
     threads = json.loads(args.threads_json.read_text(encoding="utf-8"))
-    nprobe = json.loads(args.nprobe_json.read_text(encoding="utf-8"))
     plot_threads(threads, args.threads_json.parent)
-    plot_nprobe(nprobe, args.nprobe_json.parent)
+    if args.nprobe_json:
+        nprobe = json.loads(args.nprobe_json.read_text(encoding="utf-8"))
+        plot_nprobe(nprobe, args.nprobe_json.parent)
 
 
 if __name__ == "__main__":

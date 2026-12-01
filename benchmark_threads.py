@@ -3,12 +3,15 @@ import json
 import re
 import subprocess
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from benchmark_nprobe import prepare_query_subset
 
 
 STAGES = ("Train", "Add", "Search")
 RESULTS = re.compile(
     r"^Train: (\S+) seconds\nAdd: (\S+) seconds\n"
-    r"\d+ queries in (\S+) seconds$",
+    r"\d+ queries in (\S+) seconds\nRecall@10: (\S+)%$",
     re.MULTILINE,
 )
 PROFILE_TIMINGS = re.compile(
@@ -41,28 +44,33 @@ def main():
     exe = args.executable.resolve()
     dataset = args.dataset.resolve()
     runs = {"faiss": [], "customized": []}
-    for threads in range(1, args.max_threads + 1):
-        for impl, results in runs.items():
-            label = f"{impl}, {threads} thread(s)"
-            print(label, flush=True)
-            run = subprocess.run(
-                [str(exe), str(dataset), "--impl", impl, "--threads", str(threads),
-                 "--nprobe", str(args.nprobe)],
-                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-            )
-            config = re.search(r"^Config: .+$", run.stdout, re.MULTILINE)
-            if config:
-                print(config[0], flush=True)
-            match = RESULTS.search(run.stdout)
-            if run.returncode or match is None:
-                raise SystemExit(f"Benchmark failed for {label}\n{run.stdout}")
-            record = {"threads": threads, "seconds": dict(zip(STAGES, map(float, match.groups())))}
-            if impl == "customized":
-                record["profile_ms"] = profiling_times(run.stdout)
-            results.append(record)
+    with TemporaryDirectory(prefix="threads-", dir=dataset) as directory:
+        test = Path(directory)
+        count = prepare_query_subset(dataset, test, 2_000)
+        for threads in range(1, args.max_threads + 1):
+            for impl, results in runs.items():
+                label = f"{impl}, {threads} thread(s)"
+                print(label, flush=True)
+                run = subprocess.run(
+                    [str(exe), str(test), "--impl", impl, "--threads", str(threads),
+                     "--nprobe", str(args.nprobe)],
+                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                )
+                config = re.search(r"^Config: .+$", run.stdout, re.MULTILINE)
+                if config:
+                    print(config[0], flush=True)
+                match = RESULTS.search(run.stdout)
+                if run.returncode or match is None:
+                    raise SystemExit(f"Benchmark failed for {label}\n{run.stdout}")
+                *timings, recall = map(float, match.groups())
+                record = {"threads": threads, "seconds": dict(zip(STAGES, timings)),
+                          "recall_at_10": recall}
+                if impl == "customized":
+                    record["profile_ms"] = profiling_times(run.stdout)
+                results.append(record)
 
     path = Path(f"{dataset.name}-threads.json")
-    data = {"dataset": dataset.name, "nprobe": args.nprobe, "runs": runs}
+    data = {"dataset": dataset.name, "query_count": count, "nprobe": args.nprobe, "runs": runs}
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(f"Saved {path}")
 

@@ -14,19 +14,17 @@ find_path(OPENBLAS_INCLUDE_DIR NAMES openblas_config.h
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     include(FetchContent)
 
-    find_package(faiss CONFIG QUIET)
-    if(NOT TARGET faiss)
-        set(FAISS_ENABLE_GPU OFF)
-        set(FAISS_ENABLE_PYTHON OFF)
-        set(FAISS_ENABLE_MKL OFF)
-        set(FAISS_ENABLE_EXTRAS OFF)
-        set(BUILD_TESTING OFF)
-        FetchContent_Declare(faiss
-            GIT_REPOSITORY https://github.com/facebookresearch/faiss.git
-            GIT_TAG v1.14.0
-            GIT_SHALLOW TRUE)
-        FetchContent_MakeAvailable(faiss)
-    endif()
+    set(FAISS_OPT_LEVEL dd)
+    set(FAISS_ENABLE_GPU OFF)
+    set(FAISS_ENABLE_PYTHON OFF)
+    set(FAISS_ENABLE_MKL OFF)
+    set(FAISS_ENABLE_EXTRAS OFF)
+    set(BUILD_TESTING OFF)
+    FetchContent_Declare(faiss
+        GIT_REPOSITORY https://github.com/facebookresearch/faiss.git
+        GIT_TAG v1.14.0
+        GIT_SHALLOW TRUE)
+    FetchContent_MakeAvailable(faiss)
 
     find_package(Parlay CONFIG QUIET)
     if(NOT TARGET Parlay::parlay)
@@ -44,6 +42,9 @@ endif()
 add_executable(ann main.cc faiss.cc customized.cc kmeans.cc ivf.cc)
 target_compile_features(ann PRIVATE cxx_std_20)
 target_compile_definitions(ann PRIVATE PROFILING_MODE=$<BOOL:${PROFILING_MODE}>)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_compile_options(ann PRIVATE -march=native)
+endif()
 target_include_directories(ann PRIVATE "${OPENBLAS_INCLUDE_DIR}")
 target_link_libraries(ann PRIVATE faiss OpenMP::OpenMP_CXX BLAS::BLAS
     Parlay::parlay)

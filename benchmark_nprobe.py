@@ -7,26 +7,29 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-RESULTS = re.compile(
-    r"^\d+ queries in (\S+) seconds\nRecall@10: (\S+)%$", re.MULTILINE
-)
+RECALL = re.compile(r"^Recall@10: (\S+)%$", re.MULTILINE)
 
 
-def prepare_tuning_set(dataset, tuning):
+def prepare_query_subset(dataset, subset, start, stop=None):
     metadata = json.loads((dataset / "metadata.json").read_text(encoding="utf-8"))
-    count = min(2_000, metadata["query_rows"])
+    query_rows = metadata["query_rows"]
+    count = (query_rows if stop is None else min(stop, query_rows)) - start
+    if count < 1:
+        raise SystemExit(f"No queries in the requested subset of {dataset}")
     metadata["query_rows"] = count
-    link(dataset / "database.f32", tuning / "database.f32")
+    link(dataset / "database.f32", subset / "database.f32")
     # The query and answer matrices have the same row order.
     for name, columns in (("queries.f32", "dimension"), ("neighbors.i32", "neighbors_per_query")):
         with (dataset / name).open("rb") as source:
-            (tuning / name).write_bytes(source.read(count * metadata[columns] * 4))
-    (tuning / "metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
+            row_bytes = metadata[columns] * 4
+            source.seek(start * row_bytes)
+            (subset / name).write_bytes(source.read(count * row_bytes))
+    (subset / "metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
     return count
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Compare recall and search time across nprobe values.")
+    parser = argparse.ArgumentParser(description="Compare recall across nprobe values.")
     parser.add_argument("dataset", type=Path)
     parser.add_argument("--executable", type=Path, required=True)
     parser.add_argument("--threads", type=int, required=True)
@@ -43,7 +46,7 @@ def main():
     runs = {"faiss": [], "customized": []}
     with TemporaryDirectory(prefix="nprobe-", dir=dataset) as directory:
         tuning = Path(directory)
-        count = prepare_tuning_set(dataset, tuning)
+        count = prepare_query_subset(dataset, tuning, 0, 2_000)
         print(f"{dataset.name}: {count} tuning queries, {args.threads} threads", flush=True)
         for nprobe in nprobes:
             for impl, results in runs.items():
@@ -62,12 +65,12 @@ def main():
                     results.append({"nprobe": nprobe, "error": error})
                     print(f"checker rejected: {error}", flush=True)
                     continue
-                match = RESULTS.search(run.stdout)
+                match = RECALL.search(run.stdout)
                 if run.returncode or match is None:
                     raise SystemExit(f"Benchmark failed for {label}\n{run.stdout}")
-                seconds, recall = map(float, match.groups())
-                results.append({"nprobe": nprobe, "recall_at_10": recall, "search_seconds": seconds})
-                print(f"Recall@10 {recall:.2f}%, Search {seconds:.4g} s", flush=True)
+                recall = float(match[1])
+                results.append({"nprobe": nprobe, "recall_at_10": recall})
+                print(f"Recall@10 {recall:.2f}%", flush=True)
 
     path = Path(f"{dataset.name}-nprobe.json")
     data = {"dataset": dataset.name, "threads": args.threads,
