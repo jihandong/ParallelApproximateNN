@@ -181,6 +181,12 @@ int main(int argc, char** argv) {
                 "Too few db rows or reference IDs for top-10");
         }
 
+        std::cout << "Config: impl=" << params.implementation
+            << " threads=" << params.threads << " nlist=" << params.nlist
+            << " nprobe=" << params.nprobe << " dimension=" << dimension
+            << " database_rows=" << db_rows << " query_rows=" << query_rows
+            << " top_k=" << top_k << std::endl;
+
         // Load the database and query vectors.
         const auto db =
             read_matrix<float>(directory / "database.f32", db_rows, dimension);

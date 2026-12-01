@@ -1,9 +1,8 @@
 import argparse
+import json
 import re
 import subprocess
 from pathlib import Path
-
-from matplotlib.figure import Figure
 
 
 STAGES = ("Train", "Add", "Search")
@@ -13,14 +12,14 @@ RESULTS = re.compile(
     re.MULTILINE,
 )
 PROFILE_TIMINGS = re.compile(
-    r"^(K-means\+\+|Lloyd|IVF Add) profiling \(ms\): (.+)$", re.MULTILINE
+    r"^(K-means\+\+|Lloyd|IVF Add|IVF Search) profiling \(ms\): (.+)$", re.MULTILINE
 )
 
 
 def profiling_times(output):
     profiles = dict(PROFILE_TIMINGS.findall(output))
-    if len(profiles) != 3:
-        raise SystemExit("Configure with -DPROFILING_MODE=ON and rebuild ann.")
+    if len(profiles) != 4:
+        raise SystemExit("Rebuild the current ann with -DPROFILING_MODE=ON.")
     parts = {}
     for stage, fields in profiles.items():
         for field in fields.split(", "):
@@ -40,46 +39,30 @@ def main():
 
     exe = args.executable.resolve()
     dataset = args.dataset.resolve()
-    thread_counts = range(1, args.max_threads + 1)
-    times = {"faiss": [], "customized": []}
-    for threads in thread_counts:
-        for impl in times:
+    runs = {"faiss": [], "customized": []}
+    for threads in range(1, args.max_threads + 1):
+        for impl, results in runs.items():
             label = f"{impl}, {threads} thread(s)"
             print(label, flush=True)
             run = subprocess.run(
                 [str(exe), str(dataset), "--impl", impl, "--threads", str(threads)],
-                capture_output=True,
-                text=True,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
             )
+            config = re.search(r"^Config: .+$", run.stdout, re.MULTILINE)
+            if config:
+                print(config[0], flush=True)
             match = RESULTS.search(run.stdout)
             if run.returncode or match is None:
-                raise SystemExit(f"Benchmark failed for {label}\n{run.stderr}{run.stdout}")
-            stage_times = tuple(map(float, match.groups()))
-            times[impl].append(stage_times)
-            if impl == "customized" and threads in (1, args.max_threads):
-                parts = profiling_times(run.stderr + "\n" + run.stdout)
-                parts["Search"] = stage_times[2] * 1000
-                parts["Others"] = max(0.0, sum(stage_times) * 1000 - sum(parts.values()))
+                raise SystemExit(f"Benchmark failed for {label}\n{run.stdout}")
+            record = {"threads": threads, "seconds": dict(zip(STAGES, map(float, match.groups())))}
+            if impl == "customized":
+                record["profile_ms"] = profiling_times(run.stdout)
+            results.append(record)
 
-    comparison = Figure(figsize=(12, 4), constrained_layout=True)
-    for index, (ax, stage) in enumerate(zip(comparison.subplots(1, 3), STAGES)):
-        for impl, runs in times.items():
-            ax.plot(thread_counts, [run[index] for run in runs], marker="o", label=impl)
-        ax.set(title=stage, xlabel="Threads", ylabel="Seconds")
-        ax.xaxis.get_major_locator().set_params(integer=True)
-        ax.grid(alpha=0.25)
-        ax.legend()
-    comparison.suptitle(dataset.name)
-    comparison.savefig(f"{dataset.name}-threads.png", dpi=150)
-
-    breakdown = Figure(figsize=(8, 4), constrained_layout=True)
-    ax = breakdown.subplots()
-    total = sum(parts.values())
-    wedges, _ = ax.pie(list(parts.values()), startangle=90)
-    labels = [f"{name}: {ms / total:.2%}" for name, ms in parts.items()]
-    ax.legend(wedges, labels, loc="center left", bbox_to_anchor=(1, 0.5))
-    breakdown.suptitle(f"{dataset.name}: customized profiled time ({args.max_threads} threads)")
-    breakdown.savefig(f"{dataset.name}-customized-pie.png", dpi=150)
+    path = Path(f"{dataset.name}-threads.json")
+    data = {"dataset": dataset.name, "runs": runs}
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    print(f"Saved {path}")
 
 
 if __name__ == "__main__":
