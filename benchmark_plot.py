@@ -20,23 +20,28 @@ def plot_threads(data, directory):
     comparison.savefig(directory / f"{dataset}-threads.png", dpi=150)
 
     customized = runs["customized"]
-    pies = [(customized[-1], "customized-pie")]
-    if len(customized) > 1:
-        pies.insert(0, (customized[0], "customized-pie-1-thread"))
-    for run, name in pies:
+    pies = [customized[0], customized[-1]] if len(customized) > 1 else customized
+    breakdown = Figure(figsize=(11, 4) if len(pies) > 1 else (8, 4),
+                       constrained_layout=True)
+    axes = breakdown.subplots(1, len(pies), squeeze=False)[0]
+    shares = []
+    for ax, run in zip(axes, pies):
         parts = {}
         for component, ms in run["profile_ms"].items():
             stage, detail = component[4:].split(" ", 1) if component.startswith("IVF ") else ("Train", component)
             parts[f"{stage} / {detail}"] = ms
         parts["Others"] = max(0.0, sum(run["seconds"].values()) * 1000 - sum(parts.values()))
         total = sum(parts.values())
-        breakdown = Figure(figsize=(8, 4), constrained_layout=True)
-        ax = breakdown.subplots()
-        wedges, _ = ax.pie(list(parts.values()), startangle=90)
-        ax.legend(wedges, [f"{part}: {ms / total:.2%}" for part, ms in parts.items()],
-                  loc="center left", bbox_to_anchor=(1, 0.5))
-        breakdown.suptitle(f"{dataset}: customized profiled time (threads={run['threads']})")
-        breakdown.savefig(directory / f"{dataset}-{name}.png", dpi=150)
+        shares.append({part: ms / total for part, ms in parts.items()})
+        wedges, _ = ax.pie([parts[part] for part in shares[0]], startangle=90)
+        ax.set_title(f"Threads = {run['threads']}")
+    labels = [f"{part}: " + " / ".join(f"{share[part]:.2%}" for share in shares)
+              for part in shares[0]]
+    thread_counts = " / ".join(str(run["threads"]) for run in pies)
+    axes[-1].legend(wedges, labels, title=f"Share by thread count ({thread_counts})",
+                    loc="center left", bbox_to_anchor=(1, 0.5))
+    breakdown.suptitle(f"{dataset}: customized profiled time")
+    breakdown.savefig(directory / f"{dataset}-customized-pie.png", dpi=150, bbox_inches="tight")
 
 
 def plot_nprobe(data, directory):
