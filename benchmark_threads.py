@@ -33,9 +33,10 @@ def main():
     parser.add_argument("dataset", type=Path)
     parser.add_argument("--executable", type=Path, required=True)
     parser.add_argument("--max-threads", type=int, required=True)
+    parser.add_argument("--nprobe", type=int, required=True)
     args = parser.parse_args()
-    if args.max_threads < 1:
-        parser.error("--max-threads must be positive")
+    if args.max_threads < 1 or args.nprobe < 1:
+        parser.error("--max-threads and --nprobe must be positive")
 
     exe = args.executable.resolve()
     dataset = args.dataset.resolve()
@@ -45,7 +46,8 @@ def main():
             label = f"{impl}, {threads} thread(s)"
             print(label, flush=True)
             run = subprocess.run(
-                [str(exe), str(dataset), "--impl", impl, "--threads", str(threads)],
+                [str(exe), str(dataset), "--impl", impl, "--threads", str(threads),
+                 "--nprobe", str(args.nprobe)],
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
             )
             config = re.search(r"^Config: .+$", run.stdout, re.MULTILINE)
@@ -60,7 +62,7 @@ def main():
             results.append(record)
 
     path = Path(f"{dataset.name}-threads.json")
-    data = {"dataset": dataset.name, "runs": runs}
+    data = {"dataset": dataset.name, "nprobe": args.nprobe, "runs": runs}
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(f"Saved {path}")
 
