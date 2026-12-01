@@ -1,0 +1,874 @@
+{
+  "dataset": "glove-200-angular",
+  "nprobe": 48,
+  "runs": {
+    "faiss": [
+      {
+        "threads": 1,
+        "seconds": {
+          "Train": 3.84727,
+          "Add": 7.65008,
+          "Search": 302.29
+        }
+      },
+      {
+        "threads": 2,
+        "seconds": {
+          "Train": 3.90496,
+          "Add": 7.27594,
+          "Search": 254.006
+        }
+      },
+      {
+        "threads": 3,
+        "seconds": {
+          "Train": 4.01902,
+          "Add": 7.08604,
+          "Search": 173.214
+        }
+      },
+      {
+        "threads": 4,
+        "seconds": {
+          "Train": 3.848,
+          "Add": 6.67227,
+          "Search": 155.353
+        }
+      },
+      {
+        "threads": 5,
+        "seconds": {
+          "Train": 3.84259,
+          "Add": 6.7411,
+          "Search": 121.781
+        }
+      },
+      {
+        "threads": 6,
+        "seconds": {
+          "Train": 4.01644,
+          "Add": 6.65106,
+          "Search": 109.074
+        }
+      },
+      {
+        "threads": 7,
+        "seconds": {
+          "Train": 3.86053,
+          "Add": 6.48795,
+          "Search": 99.5456
+        }
+      },
+      {
+        "threads": 8,
+        "seconds": {
+          "Train": 3.85269,
+          "Add": 6.55667,
+          "Search": 101.932
+        }
+      },
+      {
+        "threads": 9,
+        "seconds": {
+          "Train": 3.90833,
+          "Add": 6.47503,
+          "Search": 89.4249
+        }
+      },
+      {
+        "threads": 10,
+        "seconds": {
+          "Train": 3.88963,
+          "Add": 6.45112,
+          "Search": 78.3985
+        }
+      },
+      {
+        "threads": 11,
+        "seconds": {
+          "Train": 3.89657,
+          "Add": 6.49096,
+          "Search": 84.3679
+        }
+      },
+      {
+        "threads": 12,
+        "seconds": {
+          "Train": 3.82567,
+          "Add": 6.37635,
+          "Search": 85.1651
+        }
+      },
+      {
+        "threads": 13,
+        "seconds": {
+          "Train": 3.87915,
+          "Add": 6.4816,
+          "Search": 71.3283
+        }
+      },
+      {
+        "threads": 14,
+        "seconds": {
+          "Train": 3.95833,
+          "Add": 6.65354,
+          "Search": 65.9934
+        }
+      },
+      {
+        "threads": 15,
+        "seconds": {
+          "Train": 3.98132,
+          "Add": 6.45601,
+          "Search": 69.3409
+        }
+      },
+      {
+        "threads": 16,
+        "seconds": {
+          "Train": 3.82298,
+          "Add": 6.29737,
+          "Search": 66.3701
+        }
+      },
+      {
+        "threads": 17,
+        "seconds": {
+          "Train": 3.9377,
+          "Add": 6.41492,
+          "Search": 67.0751
+        }
+      },
+      {
+        "threads": 18,
+        "seconds": {
+          "Train": 3.82197,
+          "Add": 6.29942,
+          "Search": 65.6589
+        }
+      },
+      {
+        "threads": 19,
+        "seconds": {
+          "Train": 3.94345,
+          "Add": 6.3974,
+          "Search": 66.4941
+        }
+      },
+      {
+        "threads": 20,
+        "seconds": {
+          "Train": 3.87103,
+          "Add": 6.45949,
+          "Search": 66.5471
+        }
+      },
+      {
+        "threads": 21,
+        "seconds": {
+          "Train": 3.86294,
+          "Add": 6.34719,
+          "Search": 63.4812
+        }
+      },
+      {
+        "threads": 22,
+        "seconds": {
+          "Train": 3.93811,
+          "Add": 6.39715,
+          "Search": 71.3677
+        }
+      },
+      {
+        "threads": 23,
+        "seconds": {
+          "Train": 3.89088,
+          "Add": 6.43894,
+          "Search": 62.527
+        }
+      },
+      {
+        "threads": 24,
+        "seconds": {
+          "Train": 3.90233,
+          "Add": 6.32764,
+          "Search": 61.1613
+        }
+      },
+      {
+        "threads": 25,
+        "seconds": {
+          "Train": 3.8616,
+          "Add": 6.46991,
+          "Search": 58.788
+        }
+      },
+      {
+        "threads": 26,
+        "seconds": {
+          "Train": 3.98667,
+          "Add": 6.82283,
+          "Search": 57.0084
+        }
+      },
+      {
+        "threads": 27,
+        "seconds": {
+          "Train": 3.82695,
+          "Add": 6.37765,
+          "Search": 63.8463
+        }
+      },
+      {
+        "threads": 28,
+        "seconds": {
+          "Train": 3.86312,
+          "Add": 6.35815,
+          "Search": 68.3881
+        }
+      },
+      {
+        "threads": 29,
+        "seconds": {
+          "Train": 3.85276,
+          "Add": 6.40183,
+          "Search": 56.8073
+        }
+      },
+      {
+        "threads": 30,
+        "seconds": {
+          "Train": 3.87441,
+          "Add": 6.32448,
+          "Search": 61.1002
+        }
+      },
+      {
+        "threads": 31,
+        "seconds": {
+          "Train": 3.8464,
+          "Add": 6.39126,
+          "Search": 57.8305
+        }
+      },
+      {
+        "threads": 32,
+        "seconds": {
+          "Train": 3.89061,
+          "Add": 6.35316,
+          "Search": 56.0523
+        }
+      }
+    ],
+    "customized": [
+      {
+        "threads": 1,
+        "seconds": {
+          "Train": 7.34801,
+          "Add": 30.1114,
+          "Search": 266.019
+        },
+        "profile_ms": {
+          "K-means++ weights": 677.459217,
+          "K-means++ prefix_sum": 0.079949,
+          "K-means++ pick": 0.332398,
+          "Lloyd assign": 6516.100174,
+          "Lloyd update": 111.773951,
+          "IVF Add assign": 29269.718721,
+          "IVF Add group": 841.533551,
+          "IVF Search probe": 390.065726,
+          "IVF Search scan": 265629.032767
+        }
+      },
+      {
+        "threads": 2,
+        "seconds": {
+          "Train": 3.81271,
+          "Add": 15.6368,
+          "Search": 190.151
+        },
+        "profile_ms": {
+          "K-means++ weights": 299.812012,
+          "K-means++ prefix_sum": 0.119872,
+          "K-means++ pick": 0.222988,
+          "Lloyd assign": 3384.685322,
+          "Lloyd update": 85.866314,
+          "IVF Add assign": 14655.116097,
+          "IVF Add group": 981.5112,
+          "IVF Search probe": 196.854628,
+          "IVF Search scan": 189954.100144
+        }
+      },
+      {
+        "threads": 3,
+        "seconds": {
+          "Train": 2.66178,
+          "Add": 10.8008,
+          "Search": 103.89
+        },
+        "profile_ms": {
+          "K-means++ weights": 250.039875,
+          "K-means++ prefix_sum": 0.106849,
+          "K-means++ pick": 0.231818,
+          "Lloyd assign": 2306.891164,
+          "Lloyd update": 60.005446,
+          "IVF Add assign": 9751.410466,
+          "IVF Add group": 1049.267681,
+          "IVF Search probe": 134.442049,
+          "IVF Search scan": 103755.080601
+        }
+      },
+      {
+        "threads": 4,
+        "seconds": {
+          "Train": 2.11334,
+          "Add": 8.42403,
+          "Search": 77.4059
+        },
+        "profile_ms": {
+          "K-means++ weights": 206.903918,
+          "K-means++ prefix_sum": 0.115448,
+          "K-means++ pick": 0.228497,
+          "Lloyd assign": 1796.284123,
+          "Lloyd update": 65.6592,
+          "IVF Add assign": 7415.102356,
+          "IVF Add group": 1008.705695,
+          "IVF Search probe": 100.448055,
+          "IVF Search scan": 77305.346838
+        }
+      },
+      {
+        "threads": 5,
+        "seconds": {
+          "Train": 1.76796,
+          "Add": 6.93301,
+          "Search": 64.0493
+        },
+        "profile_ms": {
+          "K-means++ weights": 173.322421,
+          "K-means++ prefix_sum": 0.153719,
+          "K-means++ pick": 0.25544,
+          "Lloyd assign": 1501.887607,
+          "Lloyd update": 48.444125,
+          "IVF Add assign": 5917.602518,
+          "IVF Add group": 1015.208282,
+          "IVF Search probe": 80.20775,
+          "IVF Search scan": 63968.869922
+        }
+      },
+      {
+        "threads": 6,
+        "seconds": {
+          "Train": 1.48847,
+          "Add": 6.22687,
+          "Search": 53.4983
+        },
+        "profile_ms": {
+          "K-means++ weights": 139.241623,
+          "K-means++ prefix_sum": 0.123694,
+          "K-means++ pick": 0.233617,
+          "Lloyd assign": 1261.044511,
+          "Lloyd update": 37.796615,
+          "IVF Add assign": 5005.932443,
+          "IVF Add group": 1220.707077,
+          "IVF Search probe": 71.306574,
+          "IVF Search scan": 53426.877114
+        }
+      },
+      {
+        "threads": 7,
+        "seconds": {
+          "Train": 1.3284,
+          "Add": 5.22853,
+          "Search": 46.5866
+        },
+        "profile_ms": {
+          "K-means++ weights": 142.109352,
+          "K-means++ prefix_sum": 0.120778,
+          "K-means++ pick": 0.280801,
+          "Lloyd assign": 1106.435008,
+          "Lloyd update": 34.294207,
+          "IVF Add assign": 4217.113179,
+          "IVF Add group": 1011.215518,
+          "IVF Search probe": 58.870413,
+          "IVF Search scan": 46527.630274
+        }
+      },
+      {
+        "threads": 8,
+        "seconds": {
+          "Train": 1.34777,
+          "Add": 4.91031,
+          "Search": 41.837
+        },
+        "profile_ms": {
+          "K-means++ weights": 262.32913,
+          "K-means++ prefix_sum": 0.149036,
+          "K-means++ pick": 0.248077,
+          "Lloyd assign": 992.051283,
+          "Lloyd update": 49.691748,
+          "IVF Add assign": 3750.448063,
+          "IVF Add group": 1159.625689,
+          "IVF Search probe": 51.454275,
+          "IVF Search scan": 41785.420176
+        }
+      },
+      {
+        "threads": 9,
+        "seconds": {
+          "Train": 1.12156,
+          "Add": 4.53866,
+          "Search": 37.2486
+        },
+        "profile_ms": {
+          "K-means++ weights": 139.773651,
+          "K-means++ prefix_sum": 0.138634,
+          "K-means++ pick": 0.243827,
+          "Lloyd assign": 903.411606,
+          "Lloyd update": 29.781134,
+          "IVF Add assign": 3314.217104,
+          "IVF Add group": 1224.213453,
+          "IVF Search probe": 48.851886,
+          "IVF Search scan": 37199.68216
+        }
+      },
+      {
+        "threads": 10,
+        "seconds": {
+          "Train": 1.07421,
+          "Add": 4.13123,
+          "Search": 33.5328
+        },
+        "profile_ms": {
+          "K-means++ weights": 129.359446,
+          "K-means++ prefix_sum": 0.152222,
+          "K-means++ pick": 0.234113,
+          "Lloyd assign": 852.243116,
+          "Lloyd update": 44.414402,
+          "IVF Add assign": 2989.676892,
+          "IVF Add group": 1141.369307,
+          "IVF Search probe": 42.920644,
+          "IVF Search scan": 33489.824002
+        }
+      },
+      {
+        "threads": 11,
+        "seconds": {
+          "Train": 1.01311,
+          "Add": 4.1685,
+          "Search": 31.5069
+        },
+        "profile_ms": {
+          "K-means++ weights": 108.243236,
+          "K-means++ prefix_sum": 0.123269,
+          "K-means++ pick": 0.257632,
+          "Lloyd assign": 803.490768,
+          "Lloyd update": 47.641082,
+          "IVF Add assign": 2723.933655,
+          "IVF Add group": 1444.362608,
+          "IVF Search probe": 40.067867,
+          "IVF Search scan": 31466.609762
+        }
+      },
+      {
+        "threads": 12,
+        "seconds": {
+          "Train": 0.964362,
+          "Add": 3.82875,
+          "Search": 29.8011
+        },
+        "profile_ms": {
+          "K-means++ weights": 121.023346,
+          "K-means++ prefix_sum": 0.159512,
+          "K-means++ pick": 0.279525,
+          "Lloyd assign": 754.213375,
+          "Lloyd update": 41.89134,
+          "IVF Add assign": 2501.733897,
+          "IVF Add group": 1326.824933,
+          "IVF Search probe": 37.905386,
+          "IVF Search scan": 29762.98152
+        }
+      },
+      {
+        "threads": 13,
+        "seconds": {
+          "Train": 0.929291,
+          "Add": 3.84866,
+          "Search": 29.4109
+        },
+        "profile_ms": {
+          "K-means++ weights": 133.693588,
+          "K-means++ prefix_sum": 0.146431,
+          "K-means++ pick": 0.268957,
+          "Lloyd assign": 701.647735,
+          "Lloyd update": 46.158468,
+          "IVF Add assign": 2291.028359,
+          "IVF Add group": 1557.408571,
+          "IVF Search probe": 37.644235,
+          "IVF Search scan": 29373.143004
+        }
+      },
+      {
+        "threads": 14,
+        "seconds": {
+          "Train": 0.893404,
+          "Add": 3.3475,
+          "Search": 25.9642
+        },
+        "profile_ms": {
+          "K-means++ weights": 108.697833,
+          "K-means++ prefix_sum": 0.147491,
+          "K-means++ pick": 0.26565,
+          "Lloyd assign": 691.66565,
+          "Lloyd update": 45.136204,
+          "IVF Add assign": 2185.240708,
+          "IVF Add group": 1162.061652,
+          "IVF Search probe": 38.965296,
+          "IVF Search scan": 25925.183687
+        }
+      },
+      {
+        "threads": 15,
+        "seconds": {
+          "Train": 0.857438,
+          "Add": 3.32456,
+          "Search": 25.4318
+        },
+        "profile_ms": {
+          "K-means++ weights": 108.165438,
+          "K-means++ prefix_sum": 0.146625,
+          "K-means++ pick": 0.259346,
+          "Lloyd assign": 662.528952,
+          "Lloyd update": 40.225682,
+          "IVF Add assign": 2035.412825,
+          "IVF Add group": 1288.958532,
+          "IVF Search probe": 30.745218,
+          "IVF Search scan": 25400.960457
+        }
+      },
+      {
+        "threads": 16,
+        "seconds": {
+          "Train": 0.782125,
+          "Add": 2.89304,
+          "Search": 25.7719
+        },
+        "profile_ms": {
+          "K-means++ weights": 101.758175,
+          "K-means++ prefix_sum": 0.127362,
+          "K-means++ pick": 0.222782,
+          "Lloyd assign": 589.214789,
+          "Lloyd update": 41.10504,
+          "IVF Add assign": 1905.418158,
+          "IVF Add group": 987.55157,
+          "IVF Search probe": 29.823746,
+          "IVF Search scan": 25741.969021
+        }
+      },
+      {
+        "threads": 17,
+        "seconds": {
+          "Train": 0.773573,
+          "Add": 3.10311,
+          "Search": 23.5463
+        },
+        "profile_ms": {
+          "K-means++ weights": 108.902361,
+          "K-means++ prefix_sum": 0.161333,
+          "K-means++ pick": 0.236457,
+          "Lloyd assign": 581.985675,
+          "Lloyd update": 37.634489,
+          "IVF Add assign": 1779.321329,
+          "IVF Add group": 1323.605267,
+          "IVF Search probe": 27.922932,
+          "IVF Search scan": 23518.21972
+        }
+      },
+      {
+        "threads": 18,
+        "seconds": {
+          "Train": 0.822113,
+          "Add": 2.64767,
+          "Search": 21.7599
+        },
+        "profile_ms": {
+          "K-means++ weights": 146.57825,
+          "K-means++ prefix_sum": 0.147582,
+          "K-means++ pick": 0.252249,
+          "Lloyd assign": 581.030252,
+          "Lloyd update": 46.514568,
+          "IVF Add assign": 1700.030447,
+          "IVF Add group": 947.550557,
+          "IVF Search probe": 27.968267,
+          "IVF Search scan": 21731.846572
+        }
+      },
+      {
+        "threads": 19,
+        "seconds": {
+          "Train": 0.847984,
+          "Add": 2.99839,
+          "Search": 20.6228
+        },
+        "profile_ms": {
+          "K-means++ weights": 170.34493,
+          "K-means++ prefix_sum": 0.144303,
+          "K-means++ pick": 0.269024,
+          "Lloyd assign": 582.037114,
+          "Lloyd update": 47.578133,
+          "IVF Add assign": 1636.20528,
+          "IVF Add group": 1361.980009,
+          "IVF Search probe": 30.435614,
+          "IVF Search scan": 20592.264964
+        }
+      },
+      {
+        "threads": 20,
+        "seconds": {
+          "Train": 0.797825,
+          "Add": 2.97912,
+          "Search": 22.2597
+        },
+        "profile_ms": {
+          "K-means++ weights": 144.323347,
+          "K-means++ prefix_sum": 0.182488,
+          "K-means++ pick": 0.245426,
+          "Lloyd assign": 548.878815,
+          "Lloyd update": 48.533868,
+          "IVF Add assign": 1530.342895,
+          "IVF Add group": 1448.588492,
+          "IVF Search probe": 25.048589,
+          "IVF Search scan": 22234.52399
+        }
+      },
+      {
+        "threads": 21,
+        "seconds": {
+          "Train": 0.738565,
+          "Add": 2.39189,
+          "Search": 21.0004
+        },
+        "profile_ms": {
+          "K-means++ weights": 107.956133,
+          "K-means++ prefix_sum": 0.139421,
+          "K-means++ pick": 0.229216,
+          "Lloyd assign": 542.020072,
+          "Lloyd update": 45.316055,
+          "IVF Add assign": 1482.722073,
+          "IVF Add group": 909.097338,
+          "IVF Search probe": 22.519876,
+          "IVF Search scan": 20977.757334
+        }
+      },
+      {
+        "threads": 22,
+        "seconds": {
+          "Train": 0.732617,
+          "Add": 2.97069,
+          "Search": 19.0877
+        },
+        "profile_ms": {
+          "K-means++ weights": 122.631837,
+          "K-means++ prefix_sum": 0.134207,
+          "K-means++ pick": 0.258069,
+          "Lloyd assign": 516.528785,
+          "Lloyd update": 43.756216,
+          "IVF Add assign": 1478.258334,
+          "IVF Add group": 1492.25819,
+          "IVF Search probe": 22.219987,
+          "IVF Search scan": 19065.329615
+        }
+      },
+      {
+        "threads": 23,
+        "seconds": {
+          "Train": 0.681796,
+          "Add": 2.87216,
+          "Search": 18.6057
+        },
+        "profile_ms": {
+          "K-means++ weights": 98.583022,
+          "K-means++ prefix_sum": 0.176402,
+          "K-means++ pick": 0.257128,
+          "Lloyd assign": 491.988133,
+          "Lloyd update": 42.115866,
+          "IVF Add assign": 1348.648166,
+          "IVF Add group": 1523.288831,
+          "IVF Search probe": 22.500764,
+          "IVF Search scan": 18582.952266
+        }
+      },
+      {
+        "threads": 24,
+        "seconds": {
+          "Train": 0.732367,
+          "Add": 2.6221,
+          "Search": 22.6811
+        },
+        "profile_ms": {
+          "K-means++ weights": 122.275214,
+          "K-means++ prefix_sum": 0.194571,
+          "K-means++ pick": 0.246456,
+          "Lloyd assign": 520.693865,
+          "Lloyd update": 44.196045,
+          "IVF Add assign": 1335.256217,
+          "IVF Add group": 1286.660437,
+          "IVF Search probe": 21.719705,
+          "IVF Search scan": 22657.920397
+        }
+      },
+      {
+        "threads": 25,
+        "seconds": {
+          "Train": 0.69767,
+          "Add": 2.5289,
+          "Search": 18.599
+        },
+        "profile_ms": {
+          "K-means++ weights": 104.790843,
+          "K-means++ prefix_sum": 0.13323,
+          "K-means++ pick": 0.256157,
+          "Lloyd assign": 490.044758,
+          "Lloyd update": 46.83756,
+          "IVF Add assign": 1282.942337,
+          "IVF Add group": 1245.886379,
+          "IVF Search probe": 21.857192,
+          "IVF Search scan": 18576.895529
+        }
+      },
+      {
+        "threads": 26,
+        "seconds": {
+          "Train": 0.706417,
+          "Add": 2.54795,
+          "Search": 20.1776
+        },
+        "profile_ms": {
+          "K-means++ weights": 129.086484,
+          "K-means++ prefix_sum": 0.158571,
+          "K-means++ pick": 0.253164,
+          "Lloyd assign": 483.747106,
+          "Lloyd update": 44.514664,
+          "IVF Add assign": 1224.393573,
+          "IVF Add group": 1323.326706,
+          "IVF Search probe": 25.339583,
+          "IVF Search scan": 20152.07127
+        }
+      },
+      {
+        "threads": 27,
+        "seconds": {
+          "Train": 0.688202,
+          "Add": 2.49756,
+          "Search": 19.8197
+        },
+        "profile_ms": {
+          "K-means++ weights": 123.108977,
+          "K-means++ prefix_sum": 0.159636,
+          "K-means++ pick": 0.272542,
+          "Lloyd assign": 472.441305,
+          "Lloyd update": 46.797958,
+          "IVF Add assign": 1191.656104,
+          "IVF Add group": 1305.700364,
+          "IVF Search probe": 22.207977,
+          "IVF Search scan": 19797.418027
+        }
+      },
+      {
+        "threads": 28,
+        "seconds": {
+          "Train": 0.694029,
+          "Add": 2.59624,
+          "Search": 16.7271
+        },
+        "profile_ms": {
+          "K-means++ weights": 117.342019,
+          "K-means++ prefix_sum": 0.13955,
+          "K-means++ pick": 0.260691,
+          "Lloyd assign": 484.768706,
+          "Lloyd update": 45.123751,
+          "IVF Add assign": 1165.565262,
+          "IVF Add group": 1430.445474,
+          "IVF Search probe": 21.544378,
+          "IVF Search scan": 16705.411234
+        }
+      },
+      {
+        "threads": 29,
+        "seconds": {
+          "Train": 0.684956,
+          "Add": 2.58518,
+          "Search": 16.9748
+        },
+        "profile_ms": {
+          "K-means++ weights": 142.665651,
+          "K-means++ prefix_sum": 0.136948,
+          "K-means++ pick": 0.266963,
+          "Lloyd assign": 447.224164,
+          "Lloyd update": 45.065361,
+          "IVF Add assign": 1114.464691,
+          "IVF Add group": 1470.64809,
+          "IVF Search probe": 19.442141,
+          "IVF Search scan": 16955.291404
+        }
+      },
+      {
+        "threads": 30,
+        "seconds": {
+          "Train": 0.683699,
+          "Add": 2.52801,
+          "Search": 15.4508
+        },
+        "profile_ms": {
+          "K-means++ weights": 131.917457,
+          "K-means++ prefix_sum": 0.15514,
+          "K-means++ pick": 0.296045,
+          "Lloyd assign": 457.60392,
+          "Lloyd update": 46.738147,
+          "IVF Add assign": 1090.441788,
+          "IVF Add group": 1437.358706,
+          "IVF Search probe": 21.561716,
+          "IVF Search scan": 15429.143124
+        }
+      },
+      {
+        "threads": 31,
+        "seconds": {
+          "Train": 0.637728,
+          "Add": 2.63723,
+          "Search": 15.5457
+        },
+        "profile_ms": {
+          "K-means++ weights": 102.716694,
+          "K-means++ prefix_sum": 0.135461,
+          "K-means++ pick": 0.277721,
+          "Lloyd assign": 447.425715,
+          "Lloyd update": 43.591982,
+          "IVF Add assign": 1049.587544,
+          "IVF Add group": 1587.443267,
+          "IVF Search probe": 19.381318,
+          "IVF Search scan": 15526.070835
+        }
+      },
+      {
+        "threads": 32,
+        "seconds": {
+          "Train": 0.671049,
+          "Add": 1.98286,
+          "Search": 17.0941
+        },
+        "profile_ms": {
+          "K-means++ weights": 125.510079,
+          "K-means++ prefix_sum": 0.164195,
+          "K-means++ pick": 0.267551,
+          "Lloyd assign": 451.795154,
+          "Lloyd update": 48.601643,
+          "IVF Add assign": 1046.357842,
+          "IVF Add group": 936.425826,
+          "IVF Search probe": 17.166491,
+          "IVF Search scan": 17076.847887
+        }
+      }
+    ]
+  }
+}
