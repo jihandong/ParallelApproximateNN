@@ -113,13 +113,13 @@ void search_ivf(const std::vector<float>& queries,
             for (std::size_t j = 0; j < nlist; ++j) {
                 if (requests[j].empty()) continue;
                 const auto& cluster = ivf[j]; // NOTE: likely load into cache
-                for (std::size_t first = 0; first < cluster.ids.size(); first += PT_BLOCK) {
-                    const auto stop = first + std::min(PT_BLOCK, cluster.ids.size() - first);
+                for (std::size_t base = 0; base < cluster.ids.size(); base += PT_BLOCK) {
+                    const auto stop = base + std::min(PT_BLOCK, cluster.ids.size() - base);
                     for (const auto i : requests[j]) {
                         const auto* query = queries.data() + i * dimension;
-                        const auto* point = cluster.vectors.data() + first * dimension;
+                        const auto* point = cluster.vectors.data() + base * dimension;
                         auto& best = heaps[i - begin];
-                        for (std::size_t r = first; r < stop; ++r) {
+                        for (std::size_t r = base; r < stop; ++r) {
                             const Candidate candidate{
                                 squared_l2(query, point, dimension), cluster.ids[r]};
                             point += dimension;
